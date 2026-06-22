@@ -1,0 +1,193 @@
+/* 全域暗色調、戰錘硬派工業風格 */
+body {
+    margin: 0;
+    padding: 30px 0;
+    background-color: #0d0f12; /* 宇宙深空黑 */
+    font-family: 'Courier New', Courier, monospace; /* 仿終端機代碼字型 */
+    color: #d1d5db;
+}
+
+/* 核心：固定寬度 960px 且置中，外框加上雙重裝甲線條 */
+.container {
+    width: 960px;
+    margin: 0 auto;
+    background-color: #161a1f; /* 裝甲鋼板灰 */
+    border: 2px solid #856404; /* 帝國雙頭鷹金邊 */
+    box-shadow: 0 0 25px rgba(133, 100, 4, 0.2);
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* 1. 頂部導覽列：軍事管制風格 */
+.nav-bar {
+    background-color: #1f242d;
+    border-bottom: 2px solid #856404;
+    display: flex;
+    justify-content: flex-end; /* 依照原圖靠右對齊 */
+    padding: 12px 24px;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.nav-bar a {
+    color: #a8a8a8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+}
+
+/* 懸停動態：亮起戰術綠光 */
+.nav-bar a:hover {
+    color: #00ffcc;
+    text-shadow: 0 0 8px #00ffcc;
+}
+
+/* 2. 第一區塊：圖文混排 */
+.intro-section {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    border-bottom: 1px dashed #4b5563;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+}
+
+/* 審判庭警告標題 */
+.intro-text h2 {
+    margin: 0 0 15px 0;
+    color: #dc3545; /* 警告紅 */
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.intro-text p {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* 右側固定尺寸戰場視窗 (250x150px) */
+.intro-img img {
+    width: 416px;
+    height: 121px;
+    object-fit: contain; /* <-- 把原本的 cover 改成 contain */
+    display: block;
+    border: 2px solid #4b5563;
+    background-color: #ffffff; /* <-- 建議加上這行，讓圖片原本的白底跟外框融為一體 */
+    filter: grayscale(30%) sepia(20%); 
+    transition: all 0.3s ease;
+}
+
+/* 懸停動態：解鎖全彩並發光 */
+.intro-img img:hover {
+    transform: scale(1.02);
+    border-color: #856404;
+    filter: grayscale(0%) sepia(0%);
+}
+
+/* 3. 第二區塊：3 欄式圓形圖文 */
+.three-columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.col-3 {
+    flex: 1;
+    background-color: #1a2026;
+    border: 1px solid #374151;
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+/* 懸停動態：向上浮動且外框亮起金色 */
+.col-3:hover {
+    transform: translateY(-5px);
+    border-color: #856404;
+    box-shadow: 0 5px 15px rgba(133, 100, 4, 0.3);
+}
+
+/* 圓形防護罩相框 */
+.circle-frame {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #4b5563;
+    transition: border-color 0.3s;
+}
+
+.col-3:hover .circle-frame {
+    border-color: #00ffcc; /* 懸停時相框變綠色 */
+}
+
+.circle-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.col-3 h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #ffc107; /* 陣營名稱用金色 */
+    letter-spacing: 1px;
+}
+
+.col-3 p {
+    margin: 0;
+    font-size: 12px;
+    color: #9ca3af;
+    line-height: 1.5;
+}
+
+/* 4. 第三區塊：4 欄式矩形威脅監控 */
+.four-columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.col-4 {
+    flex: 1;
+    background-color: #111418;
+    border: 1px solid #2d3748;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+/* 懸停動態：模擬敵縱瞄準鎖定，背景變紅 */
+.col-4:hover {
+    border-color: #dc3545;
+    background-color: #211215;
+}
+
+.col-4 img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 10px;
+    border: 1px solid #2d3748;
+}
+
+.col-4 .caption {
+    margin: 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: #9ca3af;
+    letter-spacing: 1px;
+}
+
+.col-4:hover .caption {
+    color: #dc3545; /* 鎖定時文字變紅 */
+}
